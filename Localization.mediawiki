@@ -1,0 +1,51 @@
+=Localization - AJAX Chat in your language=
+
+==Translation files==
+To contribute a localization, you have to translate the following files:
+* ''lib/lang/en.php''
+* ''js/lang/en.js''
+Additionally, the translation of your language name is needed for the list of available languages in ''lib/config.php'', e.g.:<br>
+"German"=>"Deutsch"
+
+==Translation rules==
+Please make sure your translation follows these rules:
+* Make sure you encode your localization files in '''UTF-8''' (without [http://en.wikipedia.org/wiki/Byte-order_mark Byte-order mark]).
+* '''Don't use HTML entities''' in your localization files.
+* Don't remove any '''%s''' inside ''js/lang/*.js''.
+* Don't change commands (e.g. '''/join''') inside ''lib/lang/*.php'' - these are always english
+* Please don't change the example URL [http://example.org/ http://example.org] inside ''lib/lang/*.php''
+* Please don't change the title ('''AJAX Chat''') inside ''lib/lang/*.php'' - you may change it on your installation, but the localizations of the official download should show the same title
+* '''Test''' your localization thoroughly (creating any possible language specific output) and check if no errors are produced
+* If you pack your localizations into an archive, please use an open format like BZIP, GZIP, 7-Zip or ZIP (Windows users can use [http://www.7-zip.org/ 7-Zip])
+
+Please submit your localizations using the [http://sourceforge.net/tracker/?func=add&group_id=214758&atid=1032614 localization tracker].
+
+==Translators==
+Thanks to the translators:
+* Borislav Manolov (bg)
+* www.dd4bb.com (ar)
+* zazu, Saku Laukkanen, Asmo Soinio (fi)
+* panas(el)
+* Smiley Barry (he)
+* s8s8 (it)
+* Manu Quintans (es)
+* Nic Mertens (nl)
+* DagArneKirkerod (no)
+* Tomasz Topa (pl)
+* K.Z. (ro)
+* SkyKnight (ru)
+* Dmitry Plyonkin/Sukebe (ru)
+* Peter (sk)
+* Saša Stojanović (sr)
+* Eric (sv)
+* Yuriy Smetana/Lufa (uk)
+* Massimiliano Tiraboschi (fr and it)
+* Xytovl (fr)
+* mikespook (zh)
+* Manu Quintans (ca)
+* vitoalvaro (pb)
+* Renato (hr)
+* Cydonian (tr)
+* Giorgi Maghlakelidze (ka)
+* Ocean (ja)
+* Allan Rehhoff (dk)
