@@ -1,0 +1,7 @@
+=Chat configuration=
+
+AJAX Chat is fully customizable and contains two configuration files:
+# '''lib/config.php''' - This file contains the '''server-side (PHP) settings'''.
+# '''js/config.js''' - This file contains the '''client-side (JavaScript) settings'''.
+
+Each configuration option is explained with a comment prior to the setting assignment.
