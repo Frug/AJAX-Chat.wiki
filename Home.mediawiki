@@ -1,5 +1,4 @@
 =AJAX Chat Wiki=
-Welcome to the online documentation for AJAX Chat. Further support is available on our forums.<br>
 [[Project Overview]] - What is AJAX Chat, what does it require, and what features does it have?
 
 ==Installation and configuration==
@@ -45,3 +44,5 @@ Welcome to the online documentation for AJAX Chat. Further support is available 
 ==Miscellaneous==
 [[Server load]]<br>
 [[Socket Server]]
+
+__NOTOC__
