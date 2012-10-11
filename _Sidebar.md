@@ -1,6 +1,8 @@
+[[MediaWikiSidebarLogo.png|float|align=right]]
+
 AJAX Chat Wiki
---------------
-[[MediaWikiSidebarLogo.png]]<br>
+=============
+
 [Wiki Home](Home)<br>
 [Common Errors](Common-errors)<br>
 ***
