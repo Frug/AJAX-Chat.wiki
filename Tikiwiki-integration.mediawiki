@@ -1,0 +1,45 @@
+==TikiWiki Integration==
+
+''note: this is a user-created integration. We cannot offer support for third party integrations. You should consult the TikiWiki community forums for assistance.''
+
+in custom.php add:
+<pre>require('../tiki-setup.php');</pre>
+
+In CustomAJAXChat.php add:
+<pre>// Initialize custom request variables:
+function initCustomRequestVars() {
+global $user, $tiki_p_admin, $userlib;
+include('../lib/userslib.php'); //needed for UserID
+//echo " tiki_p_admin: " . $tiki_p_admin;
+// Auto-login tikiwiki users:
+if(!$this->getRequestVar('logout') && $user != '') {
+$this->setRequestVar('userName', $user);
+$this->setRequestVar('userID', $userlib->get_user_id($user));
+$this->setRequestVar('userRole', AJAX_CHAT_USER);
+if ($tiki_p_admin == 'y') {
+$this->setRequestVar('userRole', AJAX_CHAT_ADMIN);
+}
+$this->setRequestVar('login', true);
+}
+}
+
+// Returns an associative array containing userName, userID and userRole
+// Returns null if login is invalid
+function getValidLoginUserData() {
+$customUsers = $this->getCustomUsers();
+//echo "Role: ".$this->getRequestVar('userRole');
+if($this->getRequestVar('userName')) {
+// Check if we have a valid registered user:
+$userName = $this->getRequestVar('userName');
+$userName = $this->convertEncoding($userName, $this->getConfig('contentEncoding'), $this->getConfig('sourceEncoding'));
+$userData = array();
+$userData['userID'] = $this->getRequestVar('userID');
+$userData['userName'] = $userName;
+$userData['userRole'] = $this->getRequestVar('userRole');
+// print_r($userData);
+return $userData;
+}
+return null;
+}</pre>
+
+Thanks to Torpedro for this integration.
