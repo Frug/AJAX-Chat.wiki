@@ -1,5 +1,4 @@
-[[MediaWikiSidebarLogo.png|float|align=right]]
-
+<img src="/Frug/AJAX-Chat/wiki/MediaWikiSidebarLogo.png" alt="AJAX Chat" style="float: right;" />
 AJAX Chat Wiki
 =============
 
