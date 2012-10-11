@@ -1,0 +1,7 @@
+=How to redirect the user to a custom URL on logout=
+
+By default, the JavaScript method ''ajaxChat.handleLogout(url)'' takes an [http://en.wikipedia.org/wiki/Uniform_Resource_Locator URL] as parameter and redirects the user there.
+
+The [http://en.wikipedia.org/wiki/Uniform_Resource_Locator URL] given to ''ajaxChat.handleLogout(url)'' can be set on server-side in ''lib/config.php'':
+<pre>// Argument that is given to the handleLogout JavaScript method:
+$config['logoutData'] = 'http://example.org';</pre>
