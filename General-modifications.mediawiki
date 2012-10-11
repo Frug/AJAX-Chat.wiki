@@ -1,7 +1,7 @@
-==Modifying AJAX Chat==
+=Modifying AJAX Chat=
 When modifying AJAX Chat you are encouraged to use the included files to override the functions you want to change rather than editing the core files directly. This will make updating your chat when new versions are released much easier.
 
-==General Modifications==
+==Examples==
 Here are some example modifications submitted by users.<br>
 
 
