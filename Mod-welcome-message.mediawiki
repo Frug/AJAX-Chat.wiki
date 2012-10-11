@@ -1,0 +1,8 @@
+'''Open Custom.js and add the following to the end of the file:'''
+
+<pre>ajaxChat.customInitialize = function() {
+	ajaxChat.addChatBotMessageToChatList('Welcome to our chat. Please follow the rules.');
+}</pre>
+
+That's it! It will display the welcome text only to the people who enter your chat.<br>
+Obviously you can change the text to say whatever you want, but make sure you do not use apostrophes ' in your text.
