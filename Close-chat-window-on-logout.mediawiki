@@ -1,0 +1,8 @@
+=How to close the chat window on logout=
+
+By default, the chat redirects you to the login page if you logout (by sending the ''/quit'' command or click on the Logout button).
+
+If you want the chat window to close instead, override the method ''ajaxChat.handleLogout'' by adding the following code to ''js/custom.js'':
+<pre>ajaxChat.handleLogout = function(url) {
+   setTimeout("window.close()", 1);
+}</pre>
