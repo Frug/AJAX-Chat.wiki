@@ -4,6 +4,8 @@ AJAX Chat provides integrations for phpBB2, phpBB3, MyBB, PunBB, SMF, vBulletin 
 This guide shows you how to integrate AJAX Chat in any existing system.<br>
 Integration means taking over user authentication, permission system and channel list from the existing system.
 
+__TOC__
+
 The integration versions differ only in a small number of files:
 # '''readme.txt'''
 # '''version.txt'''
