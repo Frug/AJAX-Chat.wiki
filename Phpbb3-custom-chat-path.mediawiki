@@ -1,0 +1,33 @@
+=How to use the chat in a different directory than inside the forum directory=
+
+This is a fairly easy task and just depends on where you want to put your chat directory relative to the forum directory.
+
+As an example, we're assuming the following structure:
+<pre>http://example.org/chat
+http://example.org/forum</pre>
+
+Edit ''lib/custom.php'' and change
+<pre>$phpbb_root_path = AJAX_CHAT_PATH.'../';</pre>
+to
+<pre>$phpbb_root_path = AJAX_CHAT_PATH.'../forum/';</pre>
+
+==Additional adjustments for the shoutbox integration==
+If you're using the chat as shoutbox in your forum, you will have to adjust the following paths as well:
+
+Edit '''includes/functions.php''' (of your forum) and change
+<pre>   // URL to the chat directory (relative or absolute URL including the trailing slash):
+   define('AJAX_CHAT_URL', 'chat/');
+
+   // Path to the chat directory (absolute path including the trailing slash):
+   define('AJAX_CHAT_PATH', realpath(dirname($_SERVER['SCRIPT_FILENAME']).'/chat').'/');</pre>
+to
+<pre>       // URL to the chat directory (relative or absolute URL including the trailing slash):
+       define('AJAX_CHAT_URL', '../chat/');
+
+       // Path to the chat directory (absolute path including the trailing slash):
+       define('AJAX_CHAT_PATH', realpath(dirname($_SERVER['SCRIPT_FILENAME']).'/../chat').'/');</pre>
+
+Edit '''styles/[STYLE_NAME]/theme/stylesheet.css''' and change
+<pre>    @import url("../../../chat/css/shoutbox.css");</pre>
+to
+<pre>    @import url("../../../../chat/css/shoutbox.css");</pre>
