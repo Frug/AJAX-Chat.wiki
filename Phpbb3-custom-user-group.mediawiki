@@ -1,0 +1,174 @@
+=How to display members of a custom user group in a custom color (phpBB3)=
+
+Note: Before adding this MOD you should back up all AJAX Chat files related to this MOD.
+
+'''OPEN'''
+
+chat/lib/config.php
+
+'''FIND'''
+
+<pre>// Define AJAX Chat user roles:</pre>
+
+'''ADD AFTER'''<br>
+'''Tip:''' Add this line on a new blank line after the preceding line to find.
+
+<pre>if(!defined('AJAX_CHAT_VIP')) define('AJAX_CHAT_VIP', 5);</pre>
+
+'''OPEN'''
+
+chat/lib/class/CustomAJAXChat.php
+
+'''FIND'''
+
+<pre>            if($auth->acl_get('a_'))
+                $userData['userRole'] = AJAX_CHAT_ADMIN;
+            elseif($auth->acl_get('m_'))
+                $userData['userRole'] = AJAX_CHAT_MODERATOR;
+            else
+                $userData['userRole'] = AJAX_CHAT_USER;</pre>
+
+'''REPLACE WITH'''<br>
+'''Tip:''' Replace the preceding lines to find with the following lines.
+
+<pre>            $userData['groupID'] = $user->data['group_id'];
+
+            if($auth->acl_get('a_')) {
+                $userData['userRole'] = AJAX_CHAT_ADMIN;
+            } elseif($auth->acl_get('m_')) {
+                $userData['userRole'] = AJAX_CHAT_MODERATOR;
+            }    else {
+                // Check if we have a member of our custom user group
+                if($userData['groupID'] == 7)
+                    $userData['userRole'] = AJAX_CHAT_VIP;
+                else
+                    $userData['userRole'] = AJAX_CHAT_USER;
+            }</pre>
+Note: You may have to replace the groupID '''7''' with the id number of your custom user group.
+
+'''OPEN'''
+
+chat/lib/class/AJAXChat.php
+
+'''FIND'''
+
+<pre>                    ($this->getUserRole() == AJAX_CHAT_MODERATOR || $this->getUserRole() == AJAX_CHAT_USER))</pre>
+
+'''REPLACE WITH'''<br>
+'''Tip:''' Replace the preceding line to find with the following line.
+
+<pre>                    ($this->getUserRole() == AJAX_CHAT_MODERATOR || $this->getUserRole() == AJAX_CHAT_VIP || $this->getUserRole() == AJAX_CHAT_USER))</pre>
+
+'''FIND'''
+
+<pre>            if($userData['userRole'] == AJAX_CHAT_USER || $userData['userRole'] == AJAX_CHAT_MODERATOR || $userData['userRole'] == AJAX_CHAT_ADMIN) {</pre>
+
+'''REPLACE WITH'''<br>
+'''Tip:''' Replace the preceding line to find with the following line.
+
+<pre>            if($userData['userRole'] == AJAX_CHAT_USER || $this->getUserRole() == AJAX_CHAT_VIP || $userData['userRole'] == AJAX_CHAT_MODERATOR || $userData['userRole'] == AJAX_CHAT_ADMIN) {</pre>
+
+'''FIND'''
+
+<pre>            } else if($this->getUserRole() == AJAX_CHAT_USER && $this->getConfig('allowUserMessageDelete')) {</pre>
+
+'''REPLACE WITH'''<br>
+'''Tip:''' Replace the preceding line to find with the following line.
+
+<pre>            } else if(($this->getUserRole() == AJAX_CHAT_USER || $this->getUserRole() == AJAX_CHAT_VIP) && $this->getConfig('allowUserMessageDelete')) {</pre>
+
+'''OPEN'''
+
+chat/js/chat.js
+
+'''FIND'''
+
+<pre>            if(this.userRole == 1 || this.userRole == 2 || this.userRole == 3) {</pre>
+
+'''REPLACE WITH'''<br>
+'''Tip:''' Replace the preceding line to find with the following line.
+
+<pre>            if(this.userRole == 1 || this.userRole == 2 || this.userRole == 3 || this.userRole == 5) {</pre>
+
+'''FIND'''
+
+<pre>        if((((this.userRole == 1 && this.allowUserMessageDelete && (userID == this.userID ||</pre>
+
+'''REPLACE WITH'''<br>
+'''Tip:''' Replace the preceding line to find with the following line.
+
+<pre>        if(((((this.userRole == 1 || this.userRole == 5) && this.allowUserMessageDelete && (userID == this.userID ||</pre>
+
+'''FIND'''
+
+<pre>                return 'chatBot';</pre>
+
+'''ADD AFTER'''<br>
+'''Tip:''' Add these lines on a new blank line after the preceding line to find.
+
+<pre>            case 5:
+                return 'vip';</pre>
+
+'''OPEN'''
+
+chat/css/font.css
+
+'''FIND'''
+
+<pre>#content #chatList span.moderator {</pre>
+
+'''ADD BEFORE'''<br>
+'''Tip:''' Add these lines on a new blank line before the preceding line to find.
+
+<pre>#content #chatList span.vip {
+    font-weight:bold;
+}</pre>
+
+'''OPEN'''
+
+chat/css/[STYLE_NAME].css
+
+'''FIND'''
+
+<pre>    #content .moderator {</pre>
+
+'''ADD BEFORE'''<br>
+'''Tip:''' Add these lines on a new blank line before the preceding line to find.
+
+<pre>    #content .vip {
+        color: #660099;
+    }</pre>
+Note: Do this change on all related .css files (incl. print.css). Specify the color you want to use.
+
+'''OPEN'''
+
+chat/css/shoutbox.css
+
+'''FIND'''
+
+<pre>#ajaxChatContent #ajaxChatList span.moderator {</pre>
+
+'''ADD BEFORE'''<br>
+'''Tip:''' Add these lines on a new blank line before the preceding line to find.
+
+<pre>#ajaxChatContent #ajaxChatList span.vip {
+    font-size: 0.9em;
+    font-weight: bold;
+}</pre>
+
+'''FIND'''
+
+<pre>#ajaxChatContent .moderator {</pre>
+
+'''ADD BEFORE'''<br>
+'''Tip:''' Add these lines on a new blank line before the preceding line to find.
+
+<pre>#ajaxChatContent .vip {
+    color: #660099;
+}</pre>
+Note: Specify the color you want to use.
+
+'''EOM'''
+
+Save all changed files and upload them to your website! It might be essential to purge the browsers<br>
+cache after all, just do it! If the installation went bad, simply restore your backed up files.
