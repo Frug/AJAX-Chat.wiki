@@ -1,0 +1,64 @@
+=How to integrate the AJAX Chat shoutbox with your phpBB3 forum=
+
+'''Edit includes/functions.php'''<br>
+Add:
+<pre>function getShoutBoxContent()
+{
+	global $phpEx, $phpbb_root_path;
+
+	// Get the URL to the chat directory:
+	if (!defined('AJAX_CHAT_URL'))
+	{
+		define('AJAX_CHAT_URL', $phpbb_root_path . 'chat/');
+	}
+
+	// Get the real path to the chat directory:
+	if (!defined('AJAX_CHAT_PATH'))
+	{
+		if (empty($_SERVER['SCRIPT_FILENAME']))
+		{
+			$_SERVER['SCRIPT_FILENAME'] = $_SERVER['DOCUMENT_ROOT'] . $_SERVER['SCRIPT_URL'];
+		}
+		define('AJAX_CHAT_PATH', realpath(dirname($_SERVER['SCRIPT_FILENAME']) . '/chat') . '/');
+	}
+
+	// Validate the path to the chat:
+	if (@is_file(AJAX_CHAT_PATH . 'lib/classes.' . $phpEx))
+	{
+		// Include Class libraries:
+		require_once(AJAX_CHAT_PATH.'lib/classes.' . $phpEx);
+
+		// Initialize the shoutbox:
+		$ajaxChat = new CustomAJAXChatShoutBox();
+
+		// Parse and return the shoutbox template content:
+		return $ajaxChat->getShoutBoxContent();
+	}
+
+	return null;
+}</pre>
+before
+<pre>?></pre>
+
+Add:
+<pre>      'SHOUTBOX'                  => getShoutBoxContent(),</pre>
+after
+<pre>   // The following assigns all _common_ variables that may be used at any point in a template.
+   $template->assign_vars(array(</pre>
+
+<br>
+'''Edit styles/[STYLE_NAME]/theme/stylesheet.css'''<br>
+Add:
+<pre>@import url("../../../chat/css/shoutbox.css");</pre>
+at the end of the file.
+
+<br>
+'''Edit styles/[STYLE_NAME]/template/overall_footer.html'''<br>
+Add
+<pre><!-- IF not S_IS_BOT -->
+<div style="font-size: 1.2em; margin-bottom: 20px;">{SHOUTBOX}</div>
+<!-- ELSE -->
+<div id="ajaxChatCopyright"><a href="https://blueimp.net/ajax/">AJAX Chat</a> &copy; <a href="https://blueimp.net">blueimp.net</a></div>
+<!-- ENDIF --></pre>
+after
+<pre><div id="page-footer"></pre>
