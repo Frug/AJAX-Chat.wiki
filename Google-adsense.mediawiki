@@ -1,0 +1,12 @@
+=How to make Google AdSense work with AJAX Chat=
+
+AJAX Chat serves its page content with content-type '''application/xhtml+xml''' (if the browser can handle it, e.g. not '''Internet Explorer'''), but the [http://www.google.com/adsense/ Google Adsense] script doesn't work on real [http://en.wikipedia.org/wiki/XHTML XHTML] pages served with content-type '''application/xhtml+xml'''.
+
+The solution is to serve the Google Ads in another page with content-type '''text/html''' and include it as an '''object element'''.<br>
+You cannot use an iframe as iframes don't exist in [http://en.wikipedia.org/wiki/XHTML XHTML] strict.
+
+The guide [http://keystonewebsites.com/articles/adsense.php Making AdSense work with XHTML] explains all you need to make it work.
+
+As an alternative, you could as well force AJAX Chat to use a '''text/html''' content-type by editing ''lib/config.php'':
+<pre>// The content-type of the XHTML page (e.g. "text/html", will be set dependent on browser capabilities if set to null):
+$config['contentType'] = 'text/html';</pre>
