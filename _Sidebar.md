@@ -1,9 +1,9 @@
 AJAX Chat Wiki
 =============
 
-[Wiki Home](Home)<br>
-[Custom Integration](Integration-versions)<br>
-[Common Errors](Common-errors)<br>
-[Modifications](General-modifications)<br>
+[Wiki Home](wiki/Home)<br>
+[Custom Integration](wiki/Integration-versions)<br>
+[Common Errors](wiki/Common-errors)<br>
+[Modifications](wiki/General-modifications)<br>
 ***
 [blueimp.net](https://blueimp.net/)
