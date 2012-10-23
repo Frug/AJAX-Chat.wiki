@@ -6,5 +6,5 @@ AJAX Chat Wiki
 [Common Errors](/Frug/AJAX-Chat/wiki/Common-errors)<br>
 [Modifications](/Frug/AJAX-Chat/wiki/General-modifications)<br>
 ***
-[Project homepage](http://frug.github.com/AJAX-Chat/)
+[Project homepage](http://frug.github.com/AJAX-Chat/)<br>
 [blueimp.net](https://blueimp.net/)
