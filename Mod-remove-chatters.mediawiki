@@ -5,7 +5,9 @@ One option might be to add an AJAX request (with a logout command) to the unload
 <br>
 A better solution is to call the method to remove inactive users from the online list using the chat interface class. This method can be called from a custom script (e.g. from a page on your website or using a cron-job). To do this, you can add the following code to a page on your website (like the front page of your forum, index.php). This will timeout inactive users even when nobody is in chat.
 
-<pre>function getChatInterface() {
+<pre>
+
+function getChatInterface() {
 static $ajaxChat;
 
 if(!$ajaxChat) {
