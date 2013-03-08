@@ -3,7 +3,9 @@
 '''Version 1: Automatically remove status.'''<br>
 This version will remove the afk status of a user the next time the user types a message (or private message).<br>
 Open lib/class/CustomAJAXChat.php and add the following before the last closing bracket } at the end of the file:
-<pre>function parseCustomCommands($text, $textParts) {
+<pre>
+
+function parseCustomCommands($text, $textParts) {
 		switch($textParts[0]) {
 			// Away from keyboard message:
 			case '/afk':
