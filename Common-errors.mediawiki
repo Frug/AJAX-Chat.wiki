@@ -87,3 +87,8 @@ to
 '''You the following in the .htaccess file in the same directory as ajaxchat.php:'''
 
 <pre>AddType x-mapp-php5 .php AddHandler x-mapp-php5 .php</pre>
+
+
+=This page contains the following errors:
+error on line 2 at column 1: Extra content at the end of the document
+Below is a rendering of the page up to the first error.=
