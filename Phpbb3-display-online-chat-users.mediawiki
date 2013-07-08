@@ -3,7 +3,10 @@
 '''In ''includes/functions.php'''''
 
 Add
-<pre>function getChatInterface() {
+<pre>
+// AJAX chat user count integration
+function getChatInterface() {
+   static $ajaxChat;
     global $phpEx, $phpbb_root_path;
     static $ajaxChat;
 
