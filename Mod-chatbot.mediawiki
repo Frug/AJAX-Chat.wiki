@@ -25,6 +25,7 @@ Save, then create a new php page called chatbot.php in the lib/class/ folder (or
 enter this code into the chatbot.php page
 <pre><?php
 
+<?php
 // Chat bot messages
 if(stristr($text, 'help me'))
 	  {
