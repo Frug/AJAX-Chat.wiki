@@ -1,4 +1,4 @@
-This patch was provided by @shermdog [https://github.com/shermdog](https://github.com/shermdog) for v0.8.6 
+**This patch was provided by @shermdog [https://github.com/shermdog](https://github.com/shermdog) for v0.8.6** 
 
 I have added the function /r to reply to the last private message received.
 
