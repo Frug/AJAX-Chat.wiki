@@ -2,7 +2,8 @@ This modification adds the command /takeover which allows users (or only admins 
 '''Open lib/class/customAJAXChat.php'''<br>
 '''Before the last } add the following code:'''
 
-<pre>// Add custom commands
+<pre>
+// Add custom commands
 function parseCustomCommands($text, $textParts) {
     switch($textParts[0]) {
         case '/takeover':
@@ -11,11 +12,13 @@ function parseCustomCommands($text, $textParts) {
         default:
         return false;
     }
-}</pre>
+}
+</pre>
 
-Now open js/custom.js and add this to the end of the file:
+'''Open js/custom.js''' and add this to the end of the file:
 
-<pre>ajaxChat.replaceCustomCommands = function(text, textParts) {
+<pre>
+ajaxChat.replaceCustomCommands = function(text, textParts) {
 	switch(textParts[0]) {
 		case '/takeover':
 		text=text.replace('/takeover', ' ');
@@ -23,13 +26,17 @@ Now open js/custom.js and add this to the end of the file:
 		default:
 		return text;
 	}
-}</pre>
+}
+</pre>
 
 This will give all users the ability to use the /takeover command.
 
+===Allow for Admins and Moderators Only===
 If you want to only allow this command for administrators and moderators, you should put the following in customAJAXChat.php instead of the first part of the code provided above. Notice that there is an added "if" statement:
 
-<pre>function parseCustomCommands($text, $textParts) {
+<pre>
+// Add custom commands
+function parseCustomCommands($text, $textParts) {
 	if($this->getUserRole() == AJAX_CHAT_ADMIN || $this->getUserRole() == AJAX_CHAT_MODERATOR) {
 		switch($textParts[0]) {
 			case '/takeover':
@@ -39,6 +46,33 @@ If you want to only allow this command for administrators and moderators, you sh
 			return false;
 		}
 	}
-}</pre>
+}
+</pre>
 
 Thank you to KID52 for help with this mod
+
+===Make the Messages Global===
+If you want to make the takeover command appear for everyone in all chat rooms (not just the one you're in) you can use this modified version provided by FireWire.
+Do the same modification to js/custom.js as described above, but use this inside '''lib/class/customAJAXChat.php'''<br>
+<pre>
+// Add custom commands
+function parseCustomCommands($text, $textParts) {
+    if($this->getUserRole() == AJAX_CHAT_ADMIN) {
+        switch($textParts[0]) {
+            case '/takeover':
+                // send the message to everyone!
+                unset($userID);
+                unset($privateMessageID);
+                foreach($this->getOnlineUserIDs() as $userID) {
+                    $privateMessageID = $userID + $this->getConfig('privateMessageDiff');
+                    $this->insertChatBotMessage($privateMessageID, $text);
+                }
+                unset($userID);
+                unset($privateMessageID);
+            return true;
+            default:
+            return false;
+        }
+    }
+}
+</pre>
