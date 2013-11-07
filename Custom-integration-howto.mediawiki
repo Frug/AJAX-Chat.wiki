@@ -81,7 +81,8 @@ lib/class/CustomAJAXChat.php is the main file for a custom integration of AJAX C
 It contains the class CustomAJAXChat which extends the class AJAXChat and overrides some important methods.<br>
 The class AJAXChat contains the main chat logic.<br>
 An instance of the class CustomAJAXChat (which inherits the main chat logic from AJAXChat) is used to initialize the chat in index.php:
-<pre><?php
+<pre>
+<?php
 /*
  * @package AJAX_Chat
  * @author Sebastian Tschan
@@ -104,7 +105,8 @@ require(AJAX_CHAT_PATH.'lib/classes.php');
 
 // Initialize the chat:
 $ajaxChat = new CustomAJAXChat();
-?></pre>
+?>
+</pre>
 
 The methods that must be overriden inside the class CustomAJAXChat for a custom integration are the following:
 * '''getValidLoginUserData()'''
@@ -128,7 +130,8 @@ If guest access is allowed, ''$this->getGuestUser()'' returns an associative arr
 If guest access is disabled, ''$this->getGuestUser()'' just returns ''null'', which means login is denied.
 
 The following is the ''getValidLoginUserData()'' method of the phpBB3 integration version:
-<pre>    // Returns an associative array containing userName, userID and userRole
+<pre>    
+    // Returns an associative array containing userName, userID and userRole
     // Returns null if login is invalid
     function getValidLoginUserData() {
         global $auth,$user;
@@ -158,7 +161,8 @@ The following is the ''getValidLoginUserData()'' method of the phpBB3 integratio
             // Guest users:
             return $this->getGuestUser();
         }
-    }</pre>
+    }
+</pre>
 
 ===getAllChannels()===
 This method returns a reference to an associative array of all available chat channels.<br>
@@ -168,7 +172,8 @@ The official integration versions of AJAX Chat are all written for forum communi
 If the default channel (which can be configured in '''lib/config.php)''' is not set to one of the existing channelIDs it must be added as well before returning the reference to the channels array.
 
 The following is the ''getAllChannels()'' method of the phpBB3 integration version:
-<pre>    // Store all existing channels
+<pre>    
+    // Store all existing channels
     // Make sure channel names don't contain any whitespace
     function &getAllChannels() {
         if($this->_allChannels === null) {
@@ -212,7 +217,8 @@ The following is the ''getAllChannels()'' method of the phpBB3 integration versi
             }
         }
         return $this->_allChannels;
-    }</pre>
+    }
+</pre>
 
 ===getChannels()===
 This method returns a reference to an associative array of all chat channels the current user has access to.<br>
@@ -222,7 +228,8 @@ This method must also take into account the configuration option ''limitChannelL
 The referenced array must always include the default channel.
 
 The following is the ''getChannels()'' method of the phpBB3 integration version:
-<pre>    // Store the channels the current user has access to
+<pre>    
+    // Store the channels the current user has access to
     // Make sure channel names don't contain any whitespace
     function &getChannels() {
         if($this->_channels === null) {
@@ -245,7 +252,8 @@ The following is the ''getChannels()'' method of the phpBB3 integration version:
             }
         }
         return $this->_channels;
-    }</pre>
+    }
+</pre>
 
 <br>
 Additional methods which are overriden by CustomAJAXChat for the integration versions are the following:
@@ -259,18 +267,21 @@ These methods don't have to be overriden for a custom integration but allow a mo
 ==='''initCustomConfig()'''===
 Custom configuration options can be initialized using this method.<br>
 e.g. the following is the ''initCustomConfig()'' method of the phpBB3 version and allows to reuse the phpBB3 database connection:
-<pre>    // Initialize custom configuration settings
+<pre>
+    // Initialize custom configuration settings
     function initCustomConfig() {
         global $db;
 
         // Use the existing phpBB database connection:
         $this->setConfig('dbConnection', 'link', $db->db_connect_id);
-    }</pre>
+    }
+</pre>
 
 ===initCustomRequestVars()===
 This method allows to initialize custom request vars.<br>
 e.g. the following is the ''initCustomRequestVars()'' method of the phpBB3 version and allows to autologin authenticated phpBB users to the chat:
-<pre>    // Initialize custom request variables:
+<pre>
+    // Initialize custom request variables:
     function initCustomRequestVars() {
         global $user;
 
@@ -278,7 +289,8 @@ e.g. the following is the ''initCustomRequestVars()'' method of the phpBB3 versi
         if(!$this->getRequestVar('logout') && ($user->data['user_id'] != ANONYMOUS)) {
             $this->setRequestVar('login', true);
         }
-    }</pre>
+    }
+</pre>
 
 ===replaceCustomTemplateTags($tag, $tagContent)===
 This method allows to define custom template tags. Template tags are used to insert dynamic data into the HTML templates (the files under '''lib/template/'''). They are replaced dynamically before the template content is served to the clients.<br>
@@ -289,7 +301,8 @@ The method accepts two parameters:
 The method must return the content that is used as replacement for the template tags or ''null'', if the template tag couldn't be replaced.
 
 The phpBB3 version of this method introcudes two new template tags for dynamic URL's to allow the redirection of users before and after login to the authentication system (they're used for the '''lib/template/loggedOut.html''' template):
-<pre>    // Replace custom template tags:
+<pre>
+    // Replace custom template tags:
     function replaceCustomTemplateTags($tag, $tagContent) {
         global $user;
 
@@ -312,14 +325,16 @@ The phpBB3 version of this method introcudes two new template tags for dynamic U
             default:
                 return null;
         }
-    }</pre>
+    }
+</pre>
 
 ===setStyle()===
 This method can be used to set a style cookie using the user style setting of the existing system.<br>
 e.g. if the user has a the style "mystyle" set for the forum system and a style with the same name is available for the chat it can be set on first chat load using the style cookie.<br>
 The style cookie is a cookie with the AJAX Chat sessionName (can be set on '''lib/config.php''') and the string '''_style''' appended and contains the styleName as content.<br>
 The following is the phpBB3 version of this method:
-<pre>    // Method to set the style cookie depending on the phpBB user style
+<pre>
+    // Method to set the style cookie depending on the phpBB user style
     function setStyle() {
         global $config,$user,$db;
 
@@ -350,7 +365,8 @@ The following is the phpBB3 version of this method:
             $this->getConfig('sessionCookieSecure')
         );
         return;
-    }</pre>
+    }
+</pre>
 
 
 ==6. lib/template/loggedOut.html==
@@ -364,7 +380,8 @@ The same applies for the password field and additional parameters expected by th
 The action attribute of the form must be set to the URL of the login script - this can be done by using custom template tags (see section above).
 
 The following is the HTML form of the phpBB3 version of '''lib/template/loggedOut.html''':
-<pre>        <form id="loginForm" action="[FORUM_LOGIN_URL/]" method="post" enctype="application/x-www-form-urlencoded" onsubmit="return handleLogin();">
+<pre>
+    <form id="loginForm" action="[FORUM_LOGIN_URL/]" method="post" enctype="application/x-www-form-urlencoded" onsubmit="return handleLogin();">
             <div id="loginFormContainer">
                 <input type="hidden" name="login" id="loginField" value="login"/>
                 <input type="hidden" name="redirect" id="redirectField" value="[REDIRECT_URL/]"/>
@@ -379,14 +396,17 @@ The following is the HTML form of the phpBB3 version of '''lib/template/loggedOu
                 <div><input type="submit" name="submit" id="loginButton" value="[LANG]login[/LANG]"/></div>
                 <div id="loginRegisteredUsers">* [LANG]registeredUsers[/LANG]</div>
             </div>
-        </form></pre>
+        </form>
+</pre>
+
 Note the different userName and password "name" attributes (compared to the standalone version) and the additional hidden fields required by the phpBB3 login script.
 
 You will also notice the call to the JavaScript method '''''handleLogin()''''' on form submit. This methods allows guest logins by changing the action attribute to the chat URL and by readjusting the "name" attributes to the parameters expected by the chat login script if no password has been entered.<br>
 It also adds the channelName to the redirect parameter given to the phpBB3 login script. This parameter tells the phpBB3 login script to redirect the user back to the chat after successful login.
 
 The following is the '''''handleLogin()''''' method of the phpBB3 version (which is similar on all integration versions):
-<pre>            function handleLogin() {
+<pre>
+    function handleLogin() {
                 var loginForm = document.getElementById('loginForm');
                 var userNameField = document.getElementById('userNameField');
                 var passwordField = document.getElementById('passwordField');
@@ -406,7 +426,8 @@ The following is the '''''handleLogin()''''' method of the phpBB3 version (which
                     redirectField.value += channelRequest;
                 }
                 return true;
-            }</pre>
+            }
+</pre>
 
 <br>
 That's it. You finished the custom integration tutorial and should now be able to integrate AJAX Chat into your website.
