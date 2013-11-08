@@ -2,11 +2,9 @@ Because of differences in the way browsers handle windows being closed, there is
 
 One option might be to add an AJAX request (with a logout command) to the unload event of the chat page, but you cannot be sure it will be send by the browser, and the unload event is also fired if you reload the page.
 
-<br>
 A better solution is to call the method to remove inactive users from the online list using the chat interface class. This method can be called from a custom script (e.g. from a page on your website or using a cron-job). To do this, you can add the following code to a page on your website (like the front page of your forum, index.php). This will timeout inactive users even when nobody is in chat.
 
 <pre>
-
 function getChatInterface() {
 static $ajaxChat;
 
@@ -41,4 +39,5 @@ $chatInterface = getChatInterface();
 if($chatInterface) {
 $chatInterface->removeInactive();
 }
-}</pre>
+}
+</pre>
