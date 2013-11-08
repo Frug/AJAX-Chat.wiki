@@ -4,7 +4,8 @@ To access the chat you just need a link to the chat directory.<br>
 To open a link in a new window with a predefined size centered on the screen (and without location/menu/toolbar) you just need JavaScript.
 
 Add the following code to the head of all pages displaying the chat link (the template file used for the header):
-<pre>	<script type="text/javascript">
+<pre>
+<script type="text/javascript">
 		// <![CDATA[
 			function openWindow(url,width,height,options,name) {
 				width = width ? width : 800;
@@ -18,13 +19,18 @@ Add the following code to the head of all pages displaying the chat link (the te
 				)
 			}
 		// ]]>
-	</script></pre>
+	</script>
+</pre>
 
 Adjust the link to the chat using the function defined above:
-<pre><a href="chat/" onclick="openWindow(this.href);this.blur();return false;">Chat</a></pre>
+<pre>
+<a href="chat/" onclick="openWindow(this.href);this.blur();return false;">Chat</a>
+</pre>
+
 This will open the chat window with a width of 800px and a height of 600px centered on the screen and without locationbar, toolbar or menubar. It will still be resizable, so users can decide to use the full width of their screen.
 
 To open the chat window with a different size you would use the following link:
-<pre><a href="chat/" onclick="openWindow(this.href,1024,768);this.blur();return false;">Chat</a></pre>
+<pre>
+<a href="chat/" onclick="openWindow(this.href,1024,768);this.blur();return false;">Chat</a>
+</pre>
 
-== ==
