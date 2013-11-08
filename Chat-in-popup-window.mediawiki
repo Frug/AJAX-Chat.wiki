@@ -6,20 +6,20 @@ To open a link in a new window with a predefined size centered on the screen (an
 Add the following code to the head of all pages displaying the chat link (the template file used for the header):
 <pre>
 <script type="text/javascript">
-		// <![CDATA[
-			function openWindow(url,width,height,options,name) {
-				width = width ? width : 800;
-				height = height ? height : 600;
-				options = options ? options : 'resizable=yes';
-				name = name ? name : 'openWindow';
-				window.open(
-					url,
-					name,
-					'screenX='+(screen.width-width)/2+',screenY='+(screen.height-height)/2+',width='+width+',height='+height+','+options
-				)
-			}
-		// ]]>
-	</script>
+	// <![CDATA[
+		function openWindow(url,width,height,options,name) {
+			width = width ? width : 800;
+			height = height ? height : 600;
+			options = options ? options : 'resizable=yes';
+			name = name ? name : 'openWindow';
+			window.open(
+				url,
+				name,
+				'screenX='+(screen.width-width)/2+',screenY='+(screen.height-height)/2+',width='+width+',height='+height+','+options
+			)
+		}
+	// ]]>
+</script>
 </pre>
 
 Adjust the link to the chat using the function defined above:
