@@ -3,8 +3,8 @@
 '''Version 1: Automatically remove status.'''<br>
 This version will remove the afk status of a user the next time the user types a message (or private message).<br>
 Open lib/class/CustomAJAXChat.php and add the following before the last closing bracket } at the end of the file:
-<pre>
 
+<pre>
 function parseCustomCommands($text, $textParts) {
 		switch($textParts[0]) {
 			// Away from keyboard message:
@@ -32,12 +32,16 @@ function parseCustomCommands($text, $textParts) {
 			$this->setSessionVar('AwayFromKeyboard', false);
 		}
 		return true;
-	}</pre>
+	}
+</pre>
 
-'''Version 2: Wait for /online.'''<br>
-This version will remove the afk status of a user only when the user types /online.<br>
+'''Version 2: Wait for /online.'''
+
+This version will remove the afk status of a user only when the user types /online.
+
 Open lib/class/CustomAJAXChat.php and add the following ''inside the function parseCustomCommands'':
-<pre>case '/away':
+<pre>
+case '/away':
 		$this->insertChatBotMessage($this->getChannel(), $this->getLoginUserName().' has set their status to Away');
 		$this->setUserName($this->getLoginUserName().'[Away]');
 		$this->updateOnlineList();
@@ -48,6 +52,7 @@ Open lib/class/CustomAJAXChat.php and add the following ''inside the function pa
 		$this->setUserName($this->getLoginUserName());
 		$this->updateOnlineList();
 		$this->addInfoMessage($this->getUserName(), 'userName');
-		return true;</pre>
+		return true;
+</pre>
 
 ''Credit for the second version to KID52.''
