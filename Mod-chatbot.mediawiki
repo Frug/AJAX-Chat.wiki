@@ -4,7 +4,8 @@ To make your chatbot respond to certain keywords, follow these steps.<br>
 Open lib/class/AJAXChat.php and do a search for this:
 <pre>function insertParsedMessage($text)</pre>
 At the end of this function (about line 762 or so) is this:
-<pre>} else {
+<pre>
+	} else {
 			// No command found, just insert the plain message:
 			$this->insertCustomMessage(
 				$this->getUserID(),
@@ -16,38 +17,38 @@ At the end of this function (about line 762 or so) is this:
 
 		}
 
-          }</pre>
+          }
+</pre>
 Right ABOVE the last } paste this:
 <pre>include("chatbot.php");</pre>
 
 Save, then create a new php page called chatbot.php in the lib/class/ folder (or you can create the chatbot.php first if you want to avoid any interruption in ajax chat).
 
 enter this code into the chatbot.php page
-<pre><?php
-
+<pre>
 <?php
 // Chat bot messages
-if(stristr($text, 'help me'))
-	  {
-// KEYWORDS TRIGGER START
+if(stristr($text, 'help me')) {
+	// KEYWORDS TRIGGER START
     $this->insertChatBotMessage(
-					$this->getPrivateMessageID(),
-"\nHow may I help you?\n" //This is what the chatbot says when the visitor enters help me anywhere in a sentence!
- );
+		$this->getPrivateMessageID(),
+		"\nHow may I help you?\n" //This is what the chatbot says when the visitor enters "help me" anywhere in a sentence!
+	);
 }
 // KEYWORD TRIGGER END
 
-?></pre>
+?>
+</pre>
 
-if(stristr($text, 'help me')) is the part you enter your keyword (help me) .... and the chatbot response is added in between the quotes ("\nHow may I help you?\n")
+'''What to change'''
+if(stristr($text, 'help me')) is the part you enter your keyword (help me).
+The chatbot response is added in between the quotes ("\nHow may I help you?\n")
 
 The \n at the beginning makes the message show below the chatbot name and the \n at the end makes a space between the end of the message and the bottom of the chat screen.
 
 You can add all the keyword triggers you wish by copying and pasting the if statement above BELOW the KEYWORD TRIGGER END comment!
 
 You can use the \n for a double line break or the \r for a single line break.
-
-You can see an example at articlefriendly.com - just click on the live chat button.
 
 Jan (hiredgunz)<br>
 support at articlefriendly dot com
