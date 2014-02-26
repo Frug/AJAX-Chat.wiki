@@ -28,3 +28,6 @@ Here are some example modifications submitted by users.<br>
 
 '''[[Mod Quick Reply to Private Message|Quick Reply to Private Message]]'''
 *  Description: use /r to reply to the last private message received.
+
+'''[[Mod Wall|Make an Announcement to All Users]]'''
+*  Description: adds a /wall command to send a message to everyone logged into the chat.
