@@ -39,4 +39,4 @@ Useful to send out maintenance messages:
 
 In the logs, it apepars as a message to each seperate user, making it possible to also send this to private channels.
 
-Thanks to Kevin Ingwersen for this mod.
+Thanks to Ingwie Phoenix for this mod.
