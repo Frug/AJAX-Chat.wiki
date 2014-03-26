@@ -3,7 +3,8 @@ Add the following code to the end of js/custom.js and then reload your chat.
 Of course, you can replace "Welcome to channel x" with whatever you want and you can add as many channels as you want by using the same format.<br>
 The channelIDs will depend on your installation. You can put html code in the channel messages.
 
-<pre>//Override the handleInfoMessage function for welcome messages
+<pre>
+//Override the handleInfoMessage function for welcome messages
 ajaxChat.handleInfoMessage = function(infoType, infoData) {
 	switch(infoType) {
 		case 'channelSwitch':
@@ -46,4 +47,25 @@ ajaxChat.handleInfoMessage = function(infoType, infoData) {
 		default:
 			this.handleCustomInfoMessage(infoType, infoData);
 	}
-}</pre>
+}
+</pre>
+
+== Version 0.9 + ==
+In version 0.9 the handleCustomInfoMessage function has been changed to make this mod easier. If you are using AJAX Chat 0.9 or above you should put this code in your custom.js instead of the code above.
+<pre>
+// Announce Channel Information
+// Return true to override built-in info message processing, return false to use your override and skip the built in handler
+ajaxChat.handleCustomInfoMessage = function(infoType, infoData) {
+	switch(infoType) {
+		case 'channelID':
+			this.channelID = infoData;
+			if (this.channelID == 0)
+				this.addChatBotMessageToChatList('Welcome to channel 0. Please follow the rules.');
+			if (this.channelID == 1)
+				this.addChatBotMessageToChatList('Welcome to channel 1. Nobody follows the rules here!');
+			return true;
+		default:
+			return false;
+	}
+}
+</pre>
