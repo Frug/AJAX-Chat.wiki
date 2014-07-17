@@ -1,7 +1,7 @@
 =Adding custom chat channels - standalone version=
 If you're using the standalone version you can directly edit the list of available channels.
 
-=Adding custom chat channels - forum integration versions=
+=Adding custom chat channels - custom integration versions=
 The forum integration versions of AJAX Chat take over the forums as chat channels:
 * The forum's name is used as the channel name (whitespace is replaced with the underscore "_")
 * The forum's ID is used as the channel ID
@@ -22,8 +22,12 @@ The returned arrays use the '''channelNames''' as keys and the '''channelIDs''' 
 <pre>$channels = array('Extra_Public_Channel_1'=>123, 'Extra_Public_Channel_2'=>456, 'Extra_Public_Channel_3'=>789);</pre>
 '''Note:''' The channelNames may not contain any whitespace.
 
-To add these channels as custom chat channels, do the following:
+To add these channels as custom chat channels, do one of the following:
+* Add additional channels individually with an array
+* Add additional channels using ''lib/class/data/channels.php''
+'''Note:''' This will add the channels as public channels accessible for all chat users. To restrict access to such a custom channel you would have to add your own custom conditions before adding the custom channels inside the method ''getChannels()''.
 
+===Individually with an Array===
 Add
 <pre>        $this->_channels = array_merge($this->_channels, array('Extra_Public_Channel_1'=>123, 'Extra_Public_Channel_2'=>456, 'Extra_Public_Channel_3'=>789));</pre>
 before
@@ -36,4 +40,15 @@ before
 <pre>      }
       return $this->_allChannels;</pre>
 
-'''Note:''' This setting would add these channels as public channels accessible for all chat users. To restrict access to such a custom channel you would have to add your own custom conditions before adding the custom channels inside the method ''getChannels()''.
+===With ''lib/class/data/channels.php''===
+Add
+<pre>			$this->_channels = array_merge($this->_channels, $this->getCustomChannels());</pre>
+Before
+<pre>		}
+		return $this->_channels;</pre>
+
+Add
+<pre>			$this->_allChannels = array_merge($this->_allChannels, $this->getCustomChannels());</pre>
+Before
+<pre>		}
+		return $this->_allChannels;</pre>
