@@ -25,7 +25,6 @@ The returned arrays use the '''channelNames''' as keys and the '''channelIDs''' 
 To add these channels as custom chat channels, do one of the following:
 * Add additional channels individually with an array
 * Add additional channels using ''lib/class/data/channels.php''
-'''Note:''' This will add the channels as public channels accessible for all chat users. To restrict access to such a custom channel you would have to add your own custom conditions before adding the custom channels inside the method ''getChannels()''.
 
 ===Individually with an Array===
 Add
@@ -39,6 +38,7 @@ Add
 before
 <pre>      }
       return $this->_allChannels;</pre>
+'''Note:''' This setting would add these channels as public channels accessible for all chat users. To restrict access to such a custom channel you would have to add your own custom conditions before adding the custom channels inside the method ''getChannels()''.
 
 ===With ''lib/class/data/channels.php''===
 Add
@@ -52,3 +52,4 @@ Add
 Before
 <pre>		}
 		return $this->_allChannels;</pre>
+'''Note:''' This setting would add all channels from ''lib/class/data/channels.php'' as public channels accessible for all chat users. To restrict access to such a custom channel you would have to add your own custom conditions before adding the custom channels inside the method ''getChannels()''.
