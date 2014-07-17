@@ -1,5 +1,5 @@
 =Adding custom chat channels - standalone version=
-If you're using the standalone version you can directly edit the list of available channels.
+If you're using the standalone version you can directly edit the list of available channels, see '''Choose Your Channel Settings''' in the '''Installation''' section of the included ''readme.html''.
 
 =Adding custom chat channels - custom integration versions=
 The forum integration versions of AJAX Chat take over the forums as chat channels:
