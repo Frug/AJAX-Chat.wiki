@@ -33,6 +33,12 @@ function parseCustomCommands($text, $textParts) {
 }
 </pre>
 
+Open lib/lang/en.php and find:
+<pre>$lang = array();</pre>
+
+Add the following on a new line before the php closing tag `?>` at the end of the file: 
+<pre>$lang['wall'] = 'Wall';</pre>
+
 Useful to send out maintenance messages:
 
 	/wall Installing PHP and Apache update, chat may act funky.
