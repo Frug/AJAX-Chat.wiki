@@ -1,8 +1,8 @@
 On my Forum, there are users I trust and users I do not.  We have a full staff, but there are times when we are unable to monitor every channel of our AJAX Chat.  So I have created a command that allows for a normal user to be Escalated to a Moderator level.  I don't advise giving this to just anyone unless you trust them with the power.   
 
 In CustomAJAXChat.php - Add: 
-
-`function parseCustomCommands($text, $textParts) {
+<pre>
+function parseCustomCommands($text, $textParts) {
     switch($textParts[0]) {
 // NEW COMMANDS BELOW THIS case: 'blah';
 	case '/engage-0110AD':
@@ -28,7 +28,7 @@ In CustomAJAXChat.php - Add:
 			return true;
     }
 }
-`   
+</pre>   
 You can adjust the commands by editing the values in:
     
 `case '/engage-0110AD':`    
