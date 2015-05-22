@@ -14,7 +14,7 @@ function parseCustomCommands($text, $textParts) {
 			return true;
 	case '/engage-0110AD_VYDd9804':
 			$this->setUserRole(AJAX_CHAT_ADMIN);
-			$this->insertChatBotMessage( $this->getChannel(), $this->getLoginUserName().' claims Admin Power;
+			$this->insertChatBotMessage( $this->getChannel(), $this->getLoginUserName().' claims Admin Power');
 			$this->setUserName( 'Uber-' .$this->getLoginUserName());			
 			$this->updateOnlineList();
 			$this->addInfoMessage($this->getUserName(), 'userName');
