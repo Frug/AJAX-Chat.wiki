@@ -1,4 +1,4 @@
-[[MediaWikiSidebarLogo.png|float|align=right]]
+[[MediaWikiSidebarLogo.png|float|align=right]]q
 
 [[Project Overview]] - What is AJAX Chat, what does it require, and what features does it have?
 
