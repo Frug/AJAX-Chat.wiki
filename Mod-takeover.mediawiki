@@ -7,7 +7,7 @@ This modification adds the command /takeover which allows users (or only admins 
 function parseCustomCommands($text, $textParts) {
     switch($textParts[0]) {
         case '/takeover':
-        $this->insertChatBotMessage( $this->getChannel(), $text );
+        $this->insertChatBotMessage( $this->getChannel(), $textParts[1] );
         return true;
         default:
         return false;
@@ -22,7 +22,7 @@ ajaxChat.replaceCustomCommands = function(text, textParts) {
 	switch(textParts[0]) {
 		case '/takeover':
 		text=text.replace('/takeover', ' ');
-		return '<span class="chatBotMessage">' + text + '</span>';
+		return '<span class="chatBotMessage">' + textParts[1] + '</span>';
 		default:
 		return text;
 	}
@@ -40,7 +40,7 @@ function parseCustomCommands($text, $textParts) {
 	if($this->getUserRole() == AJAX_CHAT_ADMIN || $this->getUserRole() == AJAX_CHAT_MODERATOR) {
 		switch($textParts[0]) {
 			case '/takeover':
-			$this->insertChatBotMessage( $this->getChannel(), $text );
+			$this->insertChatBotMessage( $this->getChannel(), $textParts[1] );
 			return true;
 			default:
 			return false;
@@ -65,7 +65,7 @@ function parseCustomCommands($text, $textParts) {
                 unset($privateMessageID);
                 foreach($this->getOnlineUserIDs() as $userID) {
                     $privateMessageID = $userID + $this->getConfig('privateMessageDiff');
-                    $this->insertChatBotMessage($privateMessageID, $text);
+                    $this->insertChatBotMessage($privateMessageID, $textParts[1]);
                 }
                 unset($userID);
                 unset($privateMessageID);
