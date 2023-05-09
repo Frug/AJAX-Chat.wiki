@@ -44,6 +44,6 @@
 
 ==Miscellaneous==
 [[Server load]]<br>
-[[Socket Server]]
+[[Socket Server (Deprecated)]]
 
 __NOTOC__
