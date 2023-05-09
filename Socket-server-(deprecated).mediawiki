@@ -1,5 +1,7 @@
 =Socket Server=
 
+NOTE: Flash has not been supported in major browsers for some time now. Unfortunately the AJAX Chat socket server relies on it to maintain a connection.
+
 Using the AJAX technology alone the chat clients have to permanently pull updates from the server.<br>
 This is due to AJAX being a web technology and HTTP being a stateless protocol.<br>
 Events pushed from server-side need a permanent or long-lasting socket connection between clients and server.<br>
